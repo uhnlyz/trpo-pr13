@@ -1,27 +1,21 @@
-# Практическая работа № 12 — Vue 3 Options API
+# Практическая работа № 13 — Composition API
 
-## Результат
-Менеджер учебных задач: 12 записей из dataset, поиск, фильтр, добавление, удаление и изменение статуса. Состояния loading/error/empty/success воспроизводятся кнопками по ui_states.json.
+Продолжение менеджера ПР 12 без потери поиска, фильтра, добавления, удаления, статусов и состояний. Исходная версия сохранена отдельным коммитом. По умолчанию загружается новый dataset: active=true → done, иначе new; отсутствующий priority → 1. Кнопка «Данные ПР 12» позволяет сравнить старые сценарии.
 
 ## Запуск
-Node.js 20.19+ или 22.12+. Структура соответствует шаблону `npm create vite@latest -- --template vue` (файлы подготовлены вручную).
-```bash
-npm install
-npm run dev
-npm run test
-npm run build
-npm run preview
-```
-Адрес dev: http://localhost:5173.
+Node.js 20.19+ или 22.12+. `npm install`, `npm run dev` (http://localhost:5173), `npm test`, `npm run build`, `npm run preview`.
 
-## Архитектура
-- public/data — исходные JSON (копии dataset).
-- App.vue — владелец состояния, data, computed (visibleItems и count), methods, mounted.
-- FilterPanel — получает props, отправляет filter/query; ItemList передаёт записи ItemCard.
-- ItemCard — отправляет remove/status; props не меняются.
-- logic.js — загрузка через fetch, нормализация и фильтрация.
-- styles.css — адаптивная сетка.
-Данные загружаются при mounted; выбор фильтра пересчитывает computed. Изменения хранятся в памяти до перезагрузки.
+## Миграция по migration_map.csv
+| Options API | Composition API | Пример |
+|---|---|---|
+| data | ref/reactive | items, query |
+| computed | computed | visibleItems, count |
+| methods | functions | addItem, removeItem |
+| mounted | onMounted | load |
+| props | defineProps | ItemCard.item |
+| emits | defineEmits | remove/status |
+
+Composable useItems хранит состояние, загрузку, фильтры, изменения; не обращается к DOM. В JS ref читается через .value, в шаблоне Vue разворачивает его автоматически. Компоненты отвечают за отображение.
 
 ## Проверка
-См. docs/checklist.md. Автоматический тест запускается npm test. Сборку и Console необходимо проверить после установки зависимостей.
+Кнопки empty_list и missing_optional используют edge_cases.json. Ожидается пустой список и запись «Без статуса» со статусом new. Тесты сверяют эти сценарии и исходный фильтр. Сборка и браузерные проверки требуют запуска с зависимостями.
