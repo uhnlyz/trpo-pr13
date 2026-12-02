@@ -1,21 +1,36 @@
-# Практическая работа № 13 — Composition API
+# Практическая работа № 13 - Composition API
 
-Продолжение менеджера ПР 12 без потери поиска, фильтра, добавления, удаления, статусов и состояний. Исходная версия сохранена отдельным коммитом. По умолчанию загружается новый dataset: active=true → done, иначе new; отсутствующий priority → 1. Кнопка «Данные ПР 12» позволяет сравнить старые сценарии.
+## Что сделано
+Перенос приложения из ПР 12 на Composition API. Поиск, фильтр, добавление, удаление и смена статуса остались. Старая версия сохранена в истории, есть ветка composition-api.
 
-## Запуск
-Node.js 20.19+ или 22.12+. `npm install`, `npm run dev` (http://localhost:5173), `npm test`, `npm run build`, `npm run preview`.
+По умолчанию загружаются 10 записей из нового items.json. active=true означает done, иначе new. Если нет priority, используется 1. Кнопка «Данные ПР 12» загружает старый набор для сравнения.
 
-## Миграция по migration_map.csv
-| Options API | Composition API | Пример |
-|---|---|---|
-| data | ref/reactive | items, query |
-| computed | computed | visibleItems, count |
-| methods | functions | addItem, removeItem |
-| mounted | onMounted | load |
-| props | defineProps | ItemCard.item |
-| emits | defineEmits | remove/status |
+## Как запустить
+Node.js 20.19+ или 22.12+.
+```bash
+npm install
+npm run dev
+```
+Открыть http://localhost:5173.
 
-Composable useItems хранит состояние, загрузку, фильтры, изменения; не обращается к DOM. В JS ref читается через .value, в шаблоне Vue разворачивает его автоматически. Компоненты отвечают за отображение.
+## Что поменялось
+Карта перехода из migration_map.csv:
+
+| Options API | Composition API |
+|---|---|
+| data | ref/reactive |
+| computed | computed |
+| methods | функции |
+| mounted | onMounted |
+| props | defineProps |
+| emits | defineEmits |
+
+Загрузка, фильтры и действия с задачами теперь в composable useItems. В скрипте ref используется с .value, в шаблоне без него.
 
 ## Проверка
-Кнопки empty_list и missing_optional используют edge_cases.json. Ожидается пустой список и запись «Без статуса» со статусом new. Тесты сверяют эти сценарии и исходный фильтр. Сборка и браузерные проверки требуют запуска с зависимостями.
+```bash
+npm test
+npm run build
+npm run preview
+```
+Кнопки empty_list и missing_optional используют edge_cases.json. Проверяется пустой список и запись «Без статуса» со статусом new. Тесты, сборка и проверка в Chromium прошли на коммите d4a1cf8.
